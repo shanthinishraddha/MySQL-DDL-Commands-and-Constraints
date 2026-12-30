@@ -1,122 +1,120 @@
-Project Overview
+📌 Project Overview
 
-This assignment demonstrates the use of Data Definition Language (DDL) commands and SQL constraints in MySQL Workbench.
+This project demonstrates practical knowledge of MySQL Data Definition Language (DDL) commands and database constraints using MySQL Workbench.
 
-The project focuses on creating databases and tables, modifying table structures, renaming tables, truncating records, dropping database objects, and implementing different types of constraints.
+The objective is to design, create, modify, and manage relational database structures while maintaining data integrity through appropriate SQL constraints.
 
-Tools Used
+The assignment covers database creation, table management, structural modifications, constraint implementation, and validation.
 
-MySQL
+🛠️ Technologies & Tools
 
-MySQL Workbench
+Database: MySQL
 
-Database Name
+IDE: MySQL Workbench
 
-employee
+Language: SQL
 
-Tables Created
+
+
+🗂️ Database Design
+
+Database Name: employee
+
+The database consists of three relational tables:
+
+Table Name
+
+Description
 
 Departments
 
+Stores department information
+
 Locations
+
+Stores location information
 
 Employees
 
-Part 1: DDL Commands
+Stores employee details and relationships
 
-The following DDL commands were performed:
+1️⃣ DDL Commands Implemented
 
-1. CREATE
+The following SQL commands were executed:
+
+Command
+
+Implementation
+
+CREATE
+
+Created database and tables
+
+ALTER
+
+Added, modified, dropped and renamed columns
+
+RENAME
+
+Renamed existing tables
+
+TRUNCATE
+
+Removed all records while retaining table structure
+
+DROP
+
+Deleted tables and database
+
+Practical Operations
 
 Created the employee database.
 
-Created the Departments, Location, and Employees tables.
-
-Defined the required columns and data types.
-
-2. ALTER
+Created Departments, Location and Employees tables.
 
 Added an email column to Employees.
 
-Modified the designation column size.
+Modified the designation column.
 
-Dropped the age column.
+Dropped the age column during the initial DDL exercise.
 
 Renamed hire_date to date_of_joining.
-
-3. RENAME
 
 Renamed Departments to Departments_Info.
 
 Renamed Location to Locations.
 
-4. TRUNCATE
+Truncated the Employees table.
 
-Removed all records from the Employees table while retaining its structure.
+Dropped the Employees table and employee database.
 
-5. DROP
+2️⃣ SQL Constraints Implemented
 
-Dropped the Employees table.
-
-Dropped the employee database.
-
-Part 2: Database Recreation and Constraints
-
-Recreated the employee database and its tables with the required constraints.
-
-Departments Table
-
-department_id – PRIMARY KEY
-
-department_name – NOT NULL and UNIQUE
-
-Locations Table
-
-location_id – PRIMARY KEY and AUTO_INCREMENT
-
-location_name – NOT NULL and UNIQUE
-
-Employees Table
-
-employee_id – PRIMARY KEY
-
-employee_name – NOT NULL
-
-gender – ENUM('M','F')
-
-age – NOT NULL and CHECK (age >= 18)
-
-hire_date – DEFAULT CURRENT_DATE
-
-department_id – FOREIGN KEY
-
-location_id – FOREIGN KEY
-
-Constraints Implemented
+Recreated the database with the required constraints.
 
 Constraint
 
-Purpose
+Application
 
 PRIMARY KEY
 
-Uniquely identifies each record
+Unique identification of records
 
 NOT NULL
 
-Prevents NULL values
+Prevents missing mandatory values
 
 UNIQUE
 
-Prevents duplicate values
+Prevents duplicate department and location names
 
 AUTO_INCREMENT
 
-Automatically generates IDs
+Automatically generates location IDs
 
 CHECK
 
-Validates age is 18 or above
+Ensures employee age is 18 or above
 
 DEFAULT
 
@@ -130,15 +128,53 @@ ENUM
 
 Restricts gender values to M or F
 
-Foreign Key Relationships
+3️⃣ Table-Level Implementation
 
-Employees.department_id → Departments.department_id
+Departments
 
-Employees.location_id → Locations.location_id
+department_id – PRIMARY KEY
 
-Verification and Testing
+department_name – NOT NULL, UNIQUE
 
-The following checks were performed:
+Locations
+
+location_id – PRIMARY KEY, AUTO_INCREMENT
+
+location_name – NOT NULL, UNIQUE
+
+Employees
+
+employee_id – PRIMARY KEY
+
+employee_name – NOT NULL
+
+gender – ENUM('M','F')
+
+age – NOT NULL, CHECK (age >= 18)
+
+hire_date – DEFAULT CURRENT_DATE
+
+department_id – FOREIGN KEY
+
+location_id – FOREIGN KEY
+
+4️⃣ Relationship Mapping
+
+The Employees table is connected to the Departments and Locations tables through foreign keys.
+
+Employees.department_id
+        ↓
+Departments.department_id
+
+Employees.location_id
+        ↓
+Locations.location_id
+
+These relationships maintain referential integrity across the database.
+
+5️⃣ Validation & Testing
+
+The following validation activities were performed:
 
 Verified table structures using DESCRIBE.
 
@@ -146,18 +182,50 @@ Verified constraints using SHOW CREATE TABLE.
 
 Checked foreign key relationships.
 
-Tested the CHECK constraint by attempting to insert an employee below 18.
+Tested CHECK constraint by attempting to insert an employee below 18.
 
-Verified the default hire date by inserting a record without specifying the date.
+Verified DEFAULT date functionality by inserting an employee without specifying hire_date.
 
-Project Deliverables
+Expected validation: Invalid age values are rejected, and the current date is automatically assigned when hire_date is omitted.
 
-MySQL SQL script (.sql)
+📸 Project Evidence
 
-Screenshots of SQL commands and successful execution.
+Screenshots are included to demonstrate:
 
-Screenshots of table structures and constraints.
+Database and table creation.
 
-Conclusion
+ALTER, RENAME, TRUNCATE and DROP operations.
 
-This assignment provided practical experience with MySQL DDL commands and constraints. It demonstrated how to create and manage database structures, maintain data integrity, and establish relationships between tables.
+Table structures and constraints.
+
+Foreign key relationships.
+
+CHECK constraint validation.
+
+DEFAULT date validation.
+
+
+
+🎯 Key Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+Designing relational database structures.
+
+Executing essential DDL commands.
+
+Modifying database schemas.
+
+Implementing SQL constraints.
+
+Establishing primary and foreign key relationships.
+
+Maintaining data integrity.
+
+Testing and validating database rules.
+
+👩‍💻 Project Information
+
+Project: MySQL Assignment 1 – DDL Commands & Constraints
+Tool: MySQL Workbench
+Repository: MySQL-DDL-Commands-and-Constraints
